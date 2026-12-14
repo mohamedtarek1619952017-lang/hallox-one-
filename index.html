@@ -6,46 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HALLOX ONE</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial;
-  background: #f1f3f6;
-  color: #172033;
-}
-header {
-  background: #14243b;
-  color: white;
-  padding: 25px;
-  text-align: center;
-}
-header h1 { margin: 0; }
-main {
-  padding: 20px;
-  max-width: 450px;
-  margin: auto;
-}
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px #ddd;
-}
-input, button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  box-sizing: border-box;
-  border-radius: 9px;
-  font-size: 16px;
-}
-input { border: 1px solid #ccc; }
-button {
-  border: 0;
-  background: #14243b;
-  color: white;
-  font-weight: bold;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f8;font-family:Arial;color:#17243a}
+header{background:#14243b;color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:28px;letter-spacing:2px}
+header p{color:#ccd6e4}
+main{max-width:450px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0000000c}
+h2{font-size:19px;margin-top:0}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;background:#14243b;color:white;font-size:16px;font-weight:bold}
+button.secondary{background:#e8edf4;color:#14243b}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#edf2f8;padding:18px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.note{text-align:center;color:#7b8798;font-size:12px}
 </style>
 </head>
 <body>
@@ -58,16 +33,36 @@ button {
 <h2>تسجيل دخول الطيار</h2>
 <input placeholder="رقم الموبايل">
 <input type="password" placeholder="كلمة المرور">
-<button>دخول</button>
+<button onclick="alert('تسجيل الدخول سيتم تفعيله في المرحلة القادمة')">دخول</button>
 </div>
+
 <div class="card">
-<h3>خدمات الطيار</h3>
-<button>تسجيل الحضور</button>
-<button>تسجيل أوردر جديد</button>
-<button>تسجيل الانصراف</button>
-<button>سجل الأوردرات</button>
-<button>حساب المستحقات</button>
+<h2>بيانات التشغيل</h2>
+<input placeholder="اسم الطيار">
+<input placeholder="اسم الفرع">
+<div class="stats">
+<div class="stat">أوردراتي<strong id="orders">0</strong></div>
+<div class="stat">ساعات العمل<strong id="hours">0</strong></div>
 </div>
+</div>
+
+<div class="card">
+<h2>إدارة الشغل</h2>
+<button onclick="alert('سيتم ربط الحضور بالزون')">تسجيل الحضور</button>
+<button onclick="addOrder()">تسجيل أوردر جديد</button>
+<button onclick="alert('سيتم ربط الانصراف بالزون')">تسجيل الانصراف</button>
+<button class="secondary" onclick="alert('سيتم إضافة سجل العمليات')">سجل الأوردرات</button>
+<button class="secondary" onclick="alert('سيتم إضافة الحسابات والسلف')">مستحقاتي وسلفي</button>
+</div>
+<p class="note">HALLOX ONE © 2026</p>
 </main>
+<script>
+let count=0;
+function addOrder(){
+count++;
+document.getElementById('orders').innerText=count;
+alert('تمت إضافة أوردر تجريبي');
+}
+</script>
 </body>
 </html>
