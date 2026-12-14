@@ -1,315 +1,298 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>HALLOX ONE</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#19263a;--line:#29384e;--text:#f4f7fb;--muted:#9eacc0;--accent:#36c5a1;--accent2:#4c8dff;--danger:#ff6b75;--warn:#f3bd58}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101c2d);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.app{max-width:900px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#2784c7);display:grid;place-items:center;font-weight:900;color:#07131c;font-size:19px}
+h1{font-size:20px;margin:0;letter-spacing:.5px}.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.pill{border:1px solid var(--line);background:var(--panel);padding:8px 11px;border-radius:30px;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0 18px;padding-bottom:3px}.tab{flex:1;min-width:90px;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 8px;border-radius:12px;font-weight:700}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#06221c}
+.panel{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 10px 28px #0002}
+.panel h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{margin-bottom:11px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}
+input,select,textarea{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:75px}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#06221c;font-weight:800;width:100%}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.blue{background:var(--accent2);color:white}.btn.red{background:#542630;color:#ffdce0;border:1px solid #7c3542}.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.status{padding:12px;border-radius:12px;background:#0d1726;border:1px solid var(--line);font-size:13px;margin-top:10px}
+.status.good{border-color:#247e68;color:#8de8ce}.status.warn{border-color:#80652e;color:#f5d18b}.status.bad{border-color:#813b48;color:#ffb4bb}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stat{background:#0d1726;border:1px solid var(--line);border-radius:13px;padding:13px}.stat strong{display:block;font-size:22px;margin-bottom:5px}.stat span{font-size:11px;color:var(--muted)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#26364c;color:#c7d7eb;white-space:nowrap}.tag.green{background:#123d35;color:#8de8ce}.tag.yellow{background:#493b20;color:#f5d18b}
+.hidden{display:none!important}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-title h2{margin:0}
+.notice{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}
+footer{text-align:center;color:#718198;font-size:10px;margin-top:22px}
+@media(max-width:520px){.app{padding:14px 11px 30px}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.actions{grid-template-columns:1fr 1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand"><div class="logo">H1</div><div><h1>HALLOX ONE</h1><div class="sub">إدارة حركة الدليفري والديسباتشر</div></div></div>
+  <div class="pill" id="clock">نظام تجريبي</div>
+ </header>
+
+ <nav class="tabs">
+  <button class="tab active" data-page="pilotPage" onclick="showPage('pilotPage',this)">الطيار</button>
+  <button class="tab" data-page="dispatchPage" onclick="showPage('dispatchPage',this)">الديسباتشر</button>
+  <button class="tab" data-page="adminPage" onclick="showPage('adminPage',this)">المدير</button>
+ </nav>
+
+ <main id="pilotPage">
+  <section class="panel">
+   <h2>بيانات الطيار والفرع</h2>
+   <div class="grid">
+    <div class="field"><label for="pilot">اسم الطيار</label><input id="pilot" placeholder="اكتب اسم الطيار" autocomplete="name"></div>
+    <div class="field"><label for="branch">الفرع</label><select id="branch"><option value="">اختر الفرع</option><option>سابا باشا</option><option>الشاطبي</option></select></div>
+   </div>
+   <div class="actions"><button class="btn" onclick="startGPS()">تشغيل تحديد الموقع</button><button class="btn secondary" onclick="stopGPS()">إيقاف متابعة الموقع</button></div>
+   <div id="gps" class="status warn">لم يتم تشغيل GPS بعد</div>
+   <div id="status" class="small" style="margin-top:9px">لم يتم تسجيل الحضور</div>
+  </section>
+
+  <section class="panel">
+   <h2>تسجيل أوردر جديد</h2>
+   <div class="field"><label for="orderNo">رقم الأوردر</label><input id="orderNo" inputmode="numeric" placeholder="مثال: 1258"></div>
+   <button class="btn blue" onclick="addOrder()">تسجيل الأوردر</button>
+   <div class="notice">يسجل الطيار رقم الأوردر وهو داخل نطاق الفرع. عند الخروج تبدأ الرحلة، وعند العودة تُغلق الأوردرات النشطة المسجلة في نفس الرحلة.</div>
+  </section>
+
+  <section class="panel">
+   <div class="section-title"><h2>ملخص التشغيل</h2></div>
+   <div class="stats">
+    <div class="stat"><strong id="count">0</strong><span>إجمالي الأوردرات</span></div>
+    <div class="stat"><strong id="activeCount">0</strong><span>أوردرات نشطة</span></div>
+    <div class="stat"><strong id="last">-</strong><span>آخر أوردر</span></div>
+   </div>
+  </section>
+
+  <section class="panel"><h2>سجل الأوردرات</h2><div id="ordersList" class="small">لا توجد أوردرات مسجلة.</div></section>
+ </main>
+
+ <main id="dispatchPage" class="hidden">
+  <section class="panel">
+   <h2>تسجيل مهمة شراء مستلزمات</h2>
+   <div class="grid">
+    <div class="field"><label for="taskPilot">اسم الطيار</label><input id="taskPilot" placeholder="اسم الطيار المكلف"></div>
+    <div class="field"><label for="taskBranch">الفرع</label><select id="taskBranch"><option value="">اختر الفرع</option><option>سابا باشا</option><option>الشاطبي</option></select></div>
+   </div>
+   <div class="field"><label for="taskDetails">تفاصيل المهمة</label><textarea id="taskDetails" placeholder="اكتب المطلوب شراءه"></textarea></div>
+   <button class="btn" onclick="addSupplyTask()">إسناد مهمة للديسباتشر</button>
+   <div class="notice">هذه شاشة تشغيل تجريبية؛ اختيار تبويب الديسباتشر ليس تسجيل دخول أو صلاحية محمية. يلزم ربط الصلاحيات بخادم وقاعدة بيانات قبل الاستخدام الفعلي.</div>
+  </section>
+  <section class="panel"><h2>مهام المستلزمات</h2><div id="tasksList" class="small">لا توجد مهام.</div></section>
+  <section class="panel"><h2>حركات التشغيل</h2><div id="activityList" class="small">لا توجد حركات.</div></section>
+ </main>
+
+ <main id="adminPage" class="hidden">
+  <section class="panel"><h2>لوحة متابعة الفرعين</h2>
+   <div class="stats">
+    <div class="stat"><strong id="adminOrders">0</strong><span>إجمالي الأوردرات</span></div>
+    <div class="stat"><strong id="adminActive">0</strong><span>أوردرات نشطة</span></div>
+    <div class="stat"><strong id="adminTasks">0</strong><span>مهام مفتوحة</span></div>
+   </div>
+  </section>
+  <section class="panel"><h2>ملخص سابا باشا</h2><div id="sabaSummary" class="small">لا توجد بيانات.</div></section>
+  <section class="panel"><h2>ملخص الشاطبي</h2><div id="shatbySummary" class="small">لا توجد بيانات.</div></section>
+  <section class="panel">
+   <h2>إدارة البيانات التجريبية</h2>
+   <button class="btn red" onclick="clearDemoData()">مسح كل بيانات هذا الجهاز</button>
+   <div class="notice">المسح نهائي للبيانات المحلية المحفوظة في هذا المتصفح فقط.</div>
+  </section>
+ </main>
+ <footer>HALLOX ONE · نسخة تجريبية أولية</footer>
+</div>
+
+<script>
+"use strict";
 
 const BRANCHES = {
- "سابا باشا": {
-  lat:31.237063,
-  lng:29.957580,
-  radius:100
- },
- "الشاطبي": {
-  lat:31.208263,
-  lng:29.919750,
-  radius:100
- }
+ "سابا باشا": {lat:31.237063,lng:29.957580,radius:100},
+ "الشاطبي": {lat:31.208263,lng:29.919750,radius:100}
 };
 
-let orders=JSON.parse(localStorage.getItem('hallox_orders')||'[]');
-let activities=JSON.parse(localStorage.getItem('hallox_activities')||'[]');
-let shift=JSON.parse(localStorage.getItem('hallox_shift')||'null');
-
-let inside=null;
-let watchId=null;
-let currentPilot='';
-let currentBranch='';
-
+const readStore=(key,fallback)=>{
+ try { const value=JSON.parse(localStorage.getItem(key)); return value===null?fallback:value; }
+ catch(e){ return fallback; }
+};
+let orders=readStore("hallox_orders",[]);
+let activities=readStore("hallox_activities",[]);
+let tasks=readStore("hallox_tasks",[]);
+let shift=readStore("hallox_shift",null);
+let inside=null,watchId=null,currentPilot="",currentBranch="";
 const $=id=>document.getElementById(id);
 
 function save(){
- localStorage.setItem('hallox_orders',JSON.stringify(orders));
- localStorage.setItem('hallox_activities',JSON.stringify(activities));
- localStorage.setItem('hallox_shift',JSON.stringify(shift));
+ localStorage.setItem("hallox_orders",JSON.stringify(orders));
+ localStorage.setItem("hallox_activities",JSON.stringify(activities));
+ localStorage.setItem("hallox_tasks",JSON.stringify(tasks));
+ localStorage.setItem("hallox_shift",JSON.stringify(shift));
 }
-
-function identity(){
- return {
-  pilot:$('pilot').value.trim(),
-  branch:$('branch').value
- };
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-
+function identity(){return {pilot:$("pilot").value.trim(),branch:$("branch").value};}
 function valid(){
  const x=identity();
- if(!x.pilot||!x.branch){
-  alert('اكتب اسم الطيار واختر الفرع');
-  return false;
- }
+ if(!x.pilot||!x.branch){alert("اكتب اسم الطيار واختر الفرع");return false;}
  return true;
 }
-
-function log(message){
- activities.push({
-  message,
-  pilot:currentPilot,
-  branch:currentBranch,
-  time:new Date().toLocaleString('ar-EG')
- });
- save();
- render();
+function addLog(message,pilot=currentPilot,branch=currentBranch){
+ activities.push({message,pilot,branch,time:new Date().toISOString()});
+ save();render();
 }
-
 function distance(a,b,c,d){
- const R=6371000;
- const rad=x=>x*Math.PI/180;
- const x=rad(c-a);
- const y=rad(d-b);
- const v=Math.sin(x/2)**2+
- Math.cos(rad(a))*Math.cos(rad(c))*
- Math.sin(y/2)**2;
+ const R=6371000,rad=x=>x*Math.PI/180;
+ const x=rad(c-a),y=rad(d-b);
+ const v=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;
  return 2*R*Math.atan2(Math.sqrt(v),Math.sqrt(1-v));
 }
-
 function startGPS(){
  if(!valid())return;
-
- if(!navigator.geolocation){
-  alert('المتصفح لا يدعم GPS');
-  return;
- }
-
+ if(!navigator.geolocation){alert("المتصفح لا يدعم GPS");return;}
  const x=identity();
-
- if(shift &&
- (shift.pilot!==x.pilot || shift.branch!==x.branch)){
-  alert('يوجد شيفت نشط باسم طيار أو فرع آخر');
-  return;
+ if(shift&&(shift.pilot!==x.pilot||shift.branch!==x.branch)){
+  alert("يوجد شيفت نشط باسم طيار أو فرع آخر");return;
  }
-
- currentPilot=x.pilot;
- currentBranch=x.branch;
-
- if(watchId!==null){
-  navigator.geolocation.clearWatch(watchId);
- }
-
+ currentPilot=x.pilot;currentBranch=x.branch;
+ if(watchId!==null)navigator.geolocation.clearWatch(watchId);
  inside=null;
- $('gps').textContent='جاري تحديد الموقع...';
+ $("gps").textContent="جاري تحديد الموقع...";
+ $("gps").className="status warn";
+ watchId=navigator.geolocation.watchPosition(position=>{
+  const branch=BRANCHES[currentBranch];
+  const meters=distance(position.coords.latitude,position.coords.longitude,branch.lat,branch.lng);
+  const nowInside=meters<=branch.radius;
+  $("gps").textContent="المسافة من "+currentBranch+": "+Math.round(meters)+" متر (النطاق 100 متر)";
+  $("gps").className="status "+(nowInside?"good":"warn");
 
- watchId=navigator.geolocation.watchPosition(
-  position=>{
-   const branch=BRANCHES[currentBranch];
-
-   const meters=distance(
-    position.coords.latitude,
-    position.coords.longitude,
-    branch.lat,
-    branch.lng
-   );
-
-   const nowInside=meters<=branch.radius;
-
-   $('gps').textContent=
-    'المسافة من '+currentBranch+': '+
-    Math.round(meters)+' متر';
-
-   if(inside===null){
-    inside=nowInside;
-
-    if(nowInside&&!shift){
-     startShift();
-    }else if(!nowInside&&shift){
-     markDeparture();
-    }
-   }
-   else if(!inside&&nowInside){
-    inside=true;
-
-    if(!shift){
-     startShift();
-    }else{
-     markReturn();
-    }
-   }
-   else if(inside&&!nowInside){
-    inside=false;
-    if(shift)markDeparture();
-   }
-
-   $('status').textContent=
-    nowInside?'داخل الفرع - على رأس العمل':
-    shift?'خارج الفرع - على رأس العمل':
-    'لم يتم تسجيل الحضور';
-  },
-  error=>{
-   $('gps').textContent='تعذر تحديد الموقع: '+error.message;
-  },
-  {
-   enableHighAccuracy:true,
-   maximumAge:2000,
-   timeout:15000
+  if(inside===null){
+   inside=nowInside;
+   if(nowInside&&!shift)startShift();
+   // عند إعادة فتح الصفحة خارج الفرع لا نسجل خروجًا جديدًا تلقائيًا.
+  }else if(!inside&&nowInside){
+   inside=true;
+   if(!shift)startShift();else markReturn();
+  }else if(inside&&!nowInside){
+   inside=false;
+   if(shift)markDeparture();
   }
- );
+  $("status").textContent=nowInside?"داخل الفرع - على رأس العمل":shift?"خارج الفرع - على رأس العمل":"لم يتم تسجيل الحضور";
+  render();
+ },error=>{
+  $("gps").textContent="تعذر تحديد الموقع: "+error.message;
+  $("gps").className="status bad";
+ },{enableHighAccuracy:true,maximumAge:2000,timeout:15000});
 }
-
+function stopGPS(){
+ if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}
+ $("gps").textContent="تم إيقاف متابعة الموقع";
+ $("gps").className="status warn";
+}
 function startShift(){
- shift={
-  pilot:currentPilot,
-  branch:currentBranch,
-  start:new Date().toISOString()
- };
-
- log('تسجيل حضور تلقائي');
+ shift={pilot:currentPilot,branch:currentBranch,start:new Date().toISOString()};
+ addLog("تسجيل حضور تلقائي");
 }
-
 function markDeparture(){
- const waiting=orders.filter(o=>
-  o.pilot===currentPilot &&
-  o.branch===currentBranch &&
-  o.status==='waiting'
- );
-
- if(waiting.length){
-  waiting.forEach(o=>{
-   o.status='active';
-   o.departure=new Date().toISOString();
-  });
-
-  log('خروج للتوصيل - '+waiting.length+' أوردر');
- }else{
-  log('خروج من الفرع - بدون أوردر مسجل');
- }
-
- save();
+ const waiting=orders.filter(o=>o.pilot===currentPilot&&o.branch===currentBranch&&o.status==="waiting");
+ const now=new Date().toISOString();
+ waiting.forEach(o=>{o.status="active";o.departure=now;});
+ addLog(waiting.length?"خروج للتوصيل - "+waiting.length+" أوردر":"خروج من الفرع - بدون أوردر مسجل");
 }
-
 function markReturn(){
- const active=orders.filter(o=>
-  o.pilot===currentPilot &&
-  o.branch===currentBranch &&
-  o.status==='active'
- );
-
+ const active=orders.filter(o=>o.pilot===currentPilot&&o.branch===currentBranch&&o.status==="active");
+ const now=new Date().toISOString();
  active.forEach(o=>{
-  o.status='returned';
-  o.returnTime=new Date().toISOString();
-  o.duration=Math.round(
-   (new Date(o.returnTime)-new Date(o.departure))/60000
-  );
+  o.status="returned";o.returnTime=now;
+  o.duration=Math.max(0,Math.round((new Date(now)-new Date(o.departure))/60000));
  });
-
- log(active.length?
-  'عودة تلقائية وإغلاق '+active.length+' أوردر':
-  'عودة تلقائية للفرع'
- );
+ addLog(active.length?"عودة تلقائية وإغلاق "+active.length+" أوردر":"عودة تلقائية للفرع");
 }
-
 function addOrder(){
- if(!valid()||!shift){
-  alert('يجب تسجيل الحضور أولاً');
-  return;
- }
-
- if(!inside){
-  alert('يجب أن تكون داخل الفرع');
-  return;
- }
-
- if(shift.pilot!==currentPilot||
-    shift.branch!==currentBranch){
-  alert('بيانات الشيفت غير متطابقة');
-  return;
- }
-
- const number=$('orderNo').value.trim();
-
- if(!number){
-  alert('اكتب رقم الأوردر');
-  return;
- }
-
- orders.push({
-  number,
-  pilot:currentPilot,
-  branch:currentBranch,
-  time:new Date().toLocaleString('ar-EG'),
-  status:'waiting',
-  departure:null,
-  returnTime:null
- });
-
- $('orderNo').value='';
- save();
- render();
- alert('تم تسجيل الأوردر');
+ if(!valid())return;
+ if(!shift){alert("يجب تسجيل الحضور أولاً");return;}
+ if(inside!==true){alert("يجب أن تكون داخل نطاق الفرع");return;}
+ const x=identity();
+ if(shift.pilot!==x.pilot||shift.branch!==x.branch){alert("بيانات الشيفت غير متطابقة");return;}
+ const number=$("orderNo").value.trim();
+ if(!number){alert("اكتب رقم الأوردر");return;}
+ orders.push({id:Date.now()+"-"+Math.random().toString(16).slice(2),number,pilot:currentPilot,branch:currentBranch,time:new Date().toISOString(),status:"waiting",departure:null,returnTime:null});
+ $("orderNo").value="";save();render();alert("تم تسجيل الأوردر");
 }
-
-function supplyTrip(){
- if(!valid()||!shift)return;
-
- log('مشوار شراء مستلزمات - بواسطة الديسباتشر');
- $('status').textContent='مشوار شراء مستلزمات';
+function addSupplyTask(){
+ const pilot=$("taskPilot").value.trim(),branch=$("taskBranch").value,details=$("taskDetails").value.trim();
+ if(!pilot||!branch||!details){alert("اكتب اسم الطيار واختر الفرع واكتب تفاصيل المهمة");return;}
+ tasks.push({id:Date.now(),pilot,branch,details,status:"open",createdAt:new Date().toISOString()});
+ $("taskDetails").value="";save();addLog("إسناد مهمة شراء مستلزمات: "+details,pilot,branch);render();
 }
-
-function returnBranch(){
- alert('العودة تسجل تلقائياً عند دخول نطاق الفرع');
+function completeTask(id){
+ const task=tasks.find(t=>String(t.id)===String(id));
+ if(!task)return;
+ task.status="done";task.completedAt=new Date().toISOString();
+ save();addLog("اكتمال مهمة المستلزمات: "+task.details,task.pilot,task.branch);render();
 }
-
 function endShift(){
- if(!shift){
-  alert('لا يوجد شيفت نشط');
-  return;
- }
-
- if(!confirm('تأكيد الانصراف النهائي؟'))return;
-
- log('انصراف نهائي');
- shift=null;
- inside=null;
- save();
- render();
-
- $('status').textContent='تم تسجيل الانصراف';
+ if(!shift){alert("لا يوجد شيفت نشط");return;}
+ if(!confirm("تأكيد الانصراف النهائي؟"))return;
+ const old={...shift};
+ addLog("انصراف نهائي",old.pilot,old.branch);
+ shift=null;inside=null;currentPilot="";currentBranch="";
+ stopGPS();save();$("status").textContent="تم تسجيل الانصراف النهائي";render();
 }
-
+function showPage(page,button){
+ ["pilotPage","dispatchPage","adminPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===button));
+}
+function fmt(value){return value?new Date(value).toLocaleString("ar-EG"):"-";}
 function render(){
- $('count').textContent=orders.length;
-
- $('last').textContent=orders.length?
- orders[orders.length-1].number:'-';
-
- $('ordersList').innerHTML=orders.length?
- [...orders].reverse().map(o=>`
- <div class="order">
- <strong>أوردر رقم ${o.number}</strong>
- <div class="small">${o.pilot} - ${o.branch}</div>
- <div class="small">${o.time}</div>
- <div class="small">${
-  o.status==='waiting'?'في انتظار الخروج':
-  o.status==='active'?'خرج للتوصيل':
-  'عاد للفرع'
- }</div>
- ${o.duration!==undefined?
- '<div class="small">مدة الرحلة: '+o.duration+' دقيقة</div>':''}
- </div>`).join(''):
- 'لا توجد أوردرات مسجلة.';
-
- $('activityList').innerHTML=activities.length?
- [...activities].reverse().map(a=>`
- <div class="order">
- <strong>${a.message}</strong>
- <div class="small">${a.pilot} - ${a.branch}</div>
- <div class="small">${a.time}</div>
- </div>`).join(''):
- 'لا توجد حركات.';
-
+ $("count").textContent=orders.length;
+ $("activeCount").textContent=orders.filter(o=>o.status==="active").length;
+ $("last").textContent=orders.length?escapeHTML(orders[orders.length-1].number):"-";
+ $("ordersList").innerHTML=orders.length?[...orders].reverse().map(o=>`
+  <div class="item"><div class="itemtop"><strong>أوردر رقم ${escapeHTML(o.number)}</strong><span class="tag ${o.status==="active"?"yellow":o.status==="returned"?"green":""}">${o.status==="waiting"?"في انتظار الخروج":o.status==="active"?"خرج للتوصيل":"عاد للفرع"}</span></div>
+  <div class="small">${escapeHTML(o.pilot)} · ${escapeHTML(o.branch)} · ${fmt(o.time)}</div>
+  ${o.duration!==undefined?`<div class="small">مدة الرحلة: ${o.duration} دقيقة</div>`:""}</div>`).join(""):"لا توجد أوردرات مسجلة.";
+ $("tasksList").innerHTML=tasks.length?[...tasks].reverse().map(t=>`
+  <div class="item"><div class="itemtop"><strong>${escapeHTML(t.pilot)} - ${escapeHTML(t.branch)}</strong><span class="tag ${t.status==="done"?"green":"yellow"}">${t.status==="done"?"مكتملة":"مفتوحة"}</span></div>
+  <div class="small">${escapeHTML(t.details)} · ${fmt(t.createdAt)}</div>
+  ${t.status==="open"?`<button class="btn secondary" style="margin-top:8px" onclick="completeTask('${t.id}')">تأكيد إتمام المهمة</button>`:""}</div>`).join(""):"لا توجد مهام.";
+ $("activityList").innerHTML=activities.length?[...activities].reverse().slice(0,40).map(a=>`
+  <div class="item"><strong>${escapeHTML(a.message)}</strong><div class="small">${escapeHTML(a.pilot)} · ${escapeHTML(a.branch)} · ${fmt(a.time)}</div></div>`).join(""):"لا توجد حركات.";
+ $("adminOrders").textContent=orders.length;
+ $("adminActive").textContent=orders.filter(o=>o.status==="active").length;
+ $("adminTasks").textContent=tasks.filter(t=>t.status==="open").length;
+ ["سابا باشا","الشاطبي"].forEach((branch,i)=>{
+  const branchOrders=orders.filter(o=>o.branch===branch);
+  const pilots=[...new Set(branchOrders.map(o=>o.pilot))];
+  const html=`عدد الأوردرات: ${branchOrders.length}<br>الأوردرات النشطة: ${branchOrders.filter(o=>o.status==="active").length}<br>الطيارون المسجلون: ${pilots.length}<br>مهام المستلزمات المفتوحة: ${tasks.filter(t=>t.branch===branch&&t.status==="open").length}`;
+  $(i===0?"sabaSummary":"shatbySummary").innerHTML=html;
+ });
  if(shift){
-  $('status').textContent='الشيفت نشط';
+  $("status").textContent=inside===true?"داخل الفرع - الشيفت نشط":inside===false?"خارج الفرع - الشيفت نشط":"الشيفت نشط - في انتظار تحديد الموقع";
  }
 }
-
-function clearOrders(){
- if(!confirm('مسح سجل الأوردرات التجريبي؟'))return;
- orders=[];
- save();
- render();
+function clearDemoData(){
+ if(!confirm("هل أنت متأكد من مسح كل بيانات HALLOX ONE على هذا الجهاز؟"))return;
+ orders=[];activities=[];tasks=[];shift=null;inside=null;currentPilot="";currentBranch="";
+ stopGPS();
+ ["hallox_orders","hallox_activities","hallox_tasks","hallox_shift"].forEach(k=>localStorage.removeItem(k));
+ $("status").textContent="تم مسح البيانات التجريبية";render();
 }
-
+$("clock").textContent=new Date().toLocaleDateString("ar-EG");
 render();
+</script>
+</body>
+</html>'''
+
+path = Path("/mnt/data/HALLOX_ONE_index.html")
+path.write_text(html, encoding="utf-8")
+print(f"تم إنشاء الملف: {path.name}")
+print(f"الحجم: {path.stat().st_size:,} بايت")
