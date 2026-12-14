@@ -8,65 +8,97 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f4f8;font-family:Arial;color:#17243a}
-header{background:#14243b;color:white;padding:32px 18px;text-align:center}
-header h1{margin:0;font-size:30px;letter-spacing:2px}
+header{background:#14243b;color:white;padding:28px;text-align:center}
+header h1{margin:0;font-size:29px}
 main{max-width:450px;margin:auto;padding:18px}
-.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0000000c}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
 h2{font-size:19px;margin-top:0}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:16px;background:white}
 button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;background:#14243b;color:white;font-size:16px;font-weight:bold}
-button.secondary{background:#e8edf4;color:#14243b}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#edf2f8;padding:18px;border-radius:12px;text-align:center}
+.secondary{background:#e8edf4;color:#14243b}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#edf2f8;padding:16px;border-radius:12px;text-align:center}
 .stat strong{display:block;font-size:25px;margin-top:8px}
-.note{text-align:center;color:#7b8798;font-size:12px}
+.order{padding:12px;border-bottom:1px solid #eee}
+.small{font-size:13px;color:#788394}
 </style>
 </head>
 <body>
-
-<header>
-<h1>HALLOX ONE</h1>
-</header>
-
+<header><h1>HALLOX ONE</h1></header>
 <main>
 <div class="card">
-<h2>تسجيل دخول الطيار</h2>
-<input placeholder="رقم الموبايل">
-<input type="password" placeholder="كلمة المرور">
-<button onclick="alert('سيتم تفعيل تسجيل الدخول في المرحلة القادمة')">دخول</button>
+<h2>بيانات الطيار</h2>
+<input id="pilot" placeholder="اسم الطيار">
+<select id="branch">
+<option value="">اختر الفرع</option>
+<option>سابا باشا</option>
+<option>الشاطبي</option>
+</select>
 </div>
 
 <div class="card">
-<h2>بيانات التشغيل</h2>
-<input placeholder="اسم الطيار">
-<input placeholder="اسم الفرع">
-
+<h2>إحصائيات اليوم</h2>
 <div class="stats">
-<div class="stat">أوردراتي<strong id="orders">0</strong></div>
-<div class="stat">ساعات العمل<strong id="hours">0</strong></div>
+<div class="stat">عدد الأوردرات<strong id="count">0</strong></div>
+<div class="stat">آخر أوردر<strong id="last">-</strong></div>
 </div>
 </div>
 
 <div class="card">
-<h2>إدارة الشغل</h2>
-<button onclick="alert('سيتم تفعيل الحضور والتحقق من الزون')">تسجيل الحضور</button>
-<button onclick="addOrder()">تسجيل أوردر جديد</button>
-<button onclick="alert('سيتم تفعيل الانصراف والتحقق من الزون')">تسجيل الانصراف</button>
-<button class="secondary" onclick="alert('سجل الأوردرات قريباً')">سجل الأوردرات</button>
-<button class="secondary" onclick="alert('الحسابات والسلف قريباً')">مستحقاتي وسلفي</button>
+<h2>تسجيل أوردر جديد</h2>
+<input id="orderNo" type="number" placeholder="رقم الأوردر">
+<button onclick="addOrder()">تسجيل الأوردر</button>
+<p class="small">وقت التسجيل يتم حفظه تلقائياً.</p>
 </div>
 
-<p class="note">HALLOX ONE © 2026</p>
+<div class="card">
+<h2>سجل أوردراتي</h2>
+<div id="ordersList">لا توجد أوردرات مسجلة.</div>
+<button class="secondary" onclick="clearOrders()">مسح السجل التجريبي</button>
+</div>
 </main>
 
 <script>
-let count=0;
-function addOrder(){
-count++;
-document.getElementById('orders').innerText=count;
-alert('تمت إضافة أوردر تجريبي');
-}
-</script>
+let orders=JSON.parse(localStorage.getItem('hallox_orders')||'[]');
 
+function render(){
+document.getElementById('count').textContent=orders.length;
+document.getElementById('last').textContent=orders.length?orders[orders.length-1].number:'-';
+document.getElementById('ordersList').innerHTML=orders.length?
+[...orders].reverse().map(o=>`
+<div class="order">
+<strong>أوردر رقم ${o.number}</strong>
+<div class="small">${o.pilot} - ${o.branch}</div>
+<div class="small">${o.time}</div>
+</div>`).join(''):'لا توجد أوردرات مسجلة.';
+}
+
+function addOrder(){
+let number=document.getElementById('orderNo').value.trim();
+let pilot=document.getElementById('pilot').value.trim();
+let branch=document.getElementById('branch').value;
+if(!number||!pilot||!branch){
+alert('اكتب اسم الطيار والفرع ورقم الأوردر');
+return;
+}
+orders.push({
+number,pilot,branch,
+time:new Date().toLocaleString('ar-EG')
+});
+localStorage.setItem('hallox_orders',JSON.stringify(orders));
+document.getElementById('orderNo').value='';
+render();
+alert('تم تسجيل الأوردر');
+}
+
+function clearOrders(){
+if(confirm('هل تريد مسح السجل من هذا الجهاز؟')){
+orders=[];
+localStorage.removeItem('hallox_orders');
+render();
+}
+}
+render();
+</script>
 </body>
 </html>
