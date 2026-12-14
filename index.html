@@ -8,9 +8,8 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f4f8;font-family:Arial;color:#17243a}
-header{background:#14243b;color:white;padding:28px 18px;text-align:center}
-header h1{margin:0;font-size:28px;letter-spacing:2px}
-header p{color:#ccd6e4}
+header{background:#14243b;color:white;padding:32px 18px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:2px}
 main{max-width:450px;margin:auto;padding:18px}
 .card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0000000c}
 h2{font-size:19px;margin-top:0}
@@ -24,22 +23,24 @@ button.secondary{background:#e8edf4;color:#14243b}
 </style>
 </head>
 <body>
+
 <header>
 <h1>HALLOX ONE</h1>
-<p>نظام إدارة الطيارين</p>
 </header>
+
 <main>
 <div class="card">
 <h2>تسجيل دخول الطيار</h2>
 <input placeholder="رقم الموبايل">
 <input type="password" placeholder="كلمة المرور">
-<button onclick="alert('تسجيل الدخول سيتم تفعيله في المرحلة القادمة')">دخول</button>
+<button onclick="alert('سيتم تفعيل تسجيل الدخول في المرحلة القادمة')">دخول</button>
 </div>
 
 <div class="card">
 <h2>بيانات التشغيل</h2>
 <input placeholder="اسم الطيار">
 <input placeholder="اسم الفرع">
+
 <div class="stats">
 <div class="stat">أوردراتي<strong id="orders">0</strong></div>
 <div class="stat">ساعات العمل<strong id="hours">0</strong></div>
@@ -48,14 +49,16 @@ button.secondary{background:#e8edf4;color:#14243b}
 
 <div class="card">
 <h2>إدارة الشغل</h2>
-<button onclick="alert('سيتم ربط الحضور بالزون')">تسجيل الحضور</button>
+<button onclick="alert('سيتم تفعيل الحضور والتحقق من الزون')">تسجيل الحضور</button>
 <button onclick="addOrder()">تسجيل أوردر جديد</button>
-<button onclick="alert('سيتم ربط الانصراف بالزون')">تسجيل الانصراف</button>
-<button class="secondary" onclick="alert('سيتم إضافة سجل العمليات')">سجل الأوردرات</button>
-<button class="secondary" onclick="alert('سيتم إضافة الحسابات والسلف')">مستحقاتي وسلفي</button>
+<button onclick="alert('سيتم تفعيل الانصراف والتحقق من الزون')">تسجيل الانصراف</button>
+<button class="secondary" onclick="alert('سجل الأوردرات قريباً')">سجل الأوردرات</button>
+<button class="secondary" onclick="alert('الحسابات والسلف قريباً')">مستحقاتي وسلفي</button>
 </div>
+
 <p class="note">HALLOX ONE © 2026</p>
 </main>
+
 <script>
 let count=0;
 function addOrder(){
@@ -64,5 +67,6 @@ document.getElementById('orders').innerText=count;
 alert('تمت إضافة أوردر تجريبي');
 }
 </script>
+
 </body>
 </html>
